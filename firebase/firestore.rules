@@ -1,0 +1,38 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function owns(uid) { return signedIn() && request.auth.uid == uid; }
+
+    // Profil : types et tailles controles (champs ecrits par Utilisateur.toMap)
+    function texte(d, champ, max) {
+      return !(champ in d) || d[champ] == null || (d[champ] is string && d[champ].size() <= max);
+    }
+    function profilValide(d) {
+      return d.nom is string && d.nom.size() > 0 && d.nom.size() <= 100
+        && d.email is string && d.email.size() <= 200
+        && texte(d, 'telephone', 30)
+        && texte(d, 'dateNaissance', 40)
+        && (!('consentementIA' in d) || d.consentementIA is bool);
+    }
+
+    match /users/{uid} {
+      allow read, delete: if owns(uid);
+      allow create, update: if owns(uid) && profilValide(request.resource.data);
+
+      match /{collection}/{docId} {
+        allow read, create, update, delete: if owns(uid)
+          && collection in ['injury_assessments', 'recovery_plans', 'daily_sessions'];
+      }
+    }
+
+    match /articles/{articleId} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
