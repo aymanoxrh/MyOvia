@@ -1,0 +1,26 @@
+{
+  "firestore": {
+    "rules": "firebase/firestore.rules",
+    "indexes": "firebase/firestore.indexes.json"
+  },
+  "flutter": {
+    "platforms": {
+      "android": {
+        "default": {
+          "projectId": "myovia",
+          "appId": "1:13462016465:android:a9dbfe802e2a16532290f0",
+          "fileOutput": "android/app/google-services.json"
+        }
+      },
+      "dart": {
+        "lib/firebase_options.dart": {
+          "projectId": "myovia",
+          "configurations": {
+            "android": "1:13462016465:android:a9dbfe802e2a16532290f0",
+            "web": "1:13462016465:web:a324d616590f23242290f0"
+          }
+        }
+      }
+    }
+  }
+}
