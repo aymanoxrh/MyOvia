@@ -1,0 +1,55 @@
+name: myovia
+description: "Myovia — L'intelligence clinique au service du mouvement. AI sports injury & recovery application."
+publish_to: "none"
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.3.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  intl: any
+
+  # State management & navigation (per master spec sections 1 & 8)
+  flutter_riverpod: ^2.5.1
+  go_router: ^14.2.0
+
+  # Firebase (live backend)
+  firebase_core: ^3.15.2
+  firebase_auth: ^5.3.1
+  cloud_firestore: ^5.4.4
+
+  # 3D anatomy WebView (Physio3D)
+  webview_flutter: ^4.8.0
+
+  # Environment / configuration
+  flutter_dotenv: ^5.1.0
+
+  # HTTP client (Myovia IA)
+  http: ^1.2.0
+
+  # Local settings (reminders, consent toggles)
+  shared_preferences: ^2.2.3
+
+  # External links (emergency call)
+  url_launcher: ^6.2.5
+
+  # Fonts
+  google_fonts: ^6.2.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - .env
+    - assets/data/
+    - assets/images/
+  # `.env` is loaded at runtime via flutter_dotenv; create it from .env.example.
+  # If absent, the app falls back to --dart-define values and local mode.
